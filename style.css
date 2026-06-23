@@ -1,0 +1,170 @@
+/* Core Layout Reset and Variable Tokens */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- NEW DAY 14: ADAPTIVE GRID ENGINE ROOT VARIABLE --- */
+:root {
+    --grid-size: 5; /* JavaScript will update this live! */
+}
+
+body {
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 900px;
+    background-color: #252538;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    border: 1px solid #3b3b54;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #89b4fa;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #a6adc8;
+    margin-top: 5px;
+    font-size: 0.95rem;
+}
+
+/* Control Elements and Button Palettes */
+.control-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color: #181825;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn.primary {
+    background-color: #a6e3a1;
+    color: #11111b;
+}
+
+.btn.primary:hover {
+    background-color: #94e2d5;
+}
+
+.btn.secondary {
+    background-color: #f38ba8;
+    color: #11111b;
+}
+
+.btn.secondary:hover {
+    background-color: #eab308;
+}
+
+/* Legend Map Metadata Definitions */
+.legend {
+    display: flex;
+    gap: 15px;
+    font-size: 0.9rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+}
+
+.box.start { background-color: #89b4fa; }
+.box.end { background-color: #f9e2af; }
+.box.wall { background-color: #313244; }
+
+/* --- REPLACED WITH ADAPTIVE MATRIX LAYOUT ENGINE --- */
+.grid-matrix {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-size), 1fr); /* 1fr divides space equally automatically */
+    gap: 6px;
+    justify-content: center;
+    margin-top: 10px;
+    background-color: #11111b;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #45475a;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Forces the canvas area to stay a perfect square box shape */
+}
+
+/* Cell dimensions scale dynamically so everything fits nicely on screen */
+.cell {
+    width: 100%;
+    height: 100%;
+    background-color: #1e1e2e;
+    border: 1px solid #45475a;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.cell:hover {
+    border-color: #89b4fa;
+    background-color: #313244;
+}
+
+/* Interactive Cell Node State Overrides */
+.cell.start-node { background-color: #89b4fa !important; }
+.cell.end-node { background-color: #f9e2af !important; }
+.cell.wall-node { background-color: #313244 !important; }
+
+/* Dynamic short path tracking route override design style */
+.cell.path-node {
+    background-color: #a6e3a1 !important;
+    border-color: #a6e3a1 !important;
+    box-shadow: 0 0 12px rgba(166, 227, 161, 0.6);
+}
+
+/* --- NEW CONTROL SLIDER CONTAINER ADJUSTMENTS --- */
+.slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #cdd6f4;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.slider-container input {
+    cursor: pointer;
+    accent-color: #89b4fa;
+}

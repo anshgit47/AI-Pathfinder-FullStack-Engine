@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pathfinder Core Engine Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header>
+            <h1>AI PATHFINDER ENGINE</h1>
+            <p>Phase 4: Live Core Algorithmic Integration Bridge</p>
+        </header>
+
+        <div class="control-panel">
+            <button id="btn-solve" class="btn primary">🚀 Solve Shortest Path</button>
+            <button id="btn-clear" class="btn secondary">🧹 Clear Grid Canvas</button>
+            
+            <div class="slider-container">
+                <label for="grid-slider">📐 Grid Dimension: <span id="slider-value">5</span>x<span id="slider-value-dup">5</span></label>
+                <input type="range" id="grid-slider" min="3" max="15" value="5" step="1">
+            </div>
+
+            <div class="legend">
+                <span class="legend-item"><div class="box start"></div> Start (0,0)</span>
+                <span class="legend-item"><div class="box end"></div> Target <span id="legend-target-coord">(4,4)</span></span>
+            </div>
+        </div>
+
+        <div id="grid-container" class="grid-matrix">
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
